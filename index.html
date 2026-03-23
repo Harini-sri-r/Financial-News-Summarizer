@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial News Summarizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Include pdf.js for parsing PDF uploads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>Financial News Summarizer</h1>
+            <p>Paste an article or upload a file to extract key financial insights.</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <textarea id="news-input" placeholder="Paste your financial news text here..."></textarea>
+            
+            <div class="file-upload-wrapper">
+                <label for="file-upload" class="custom-file-upload">
+                    📂 Upload TXT/PDF
+                </label>
+                <input type="file" id="file-upload" accept=".txt, .pdf">
+                <span id="file-name-display">No file chosen</span>
+            </div>
+
+            <button id="summarize-btn" class="primary-btn">✨ Summarize</button>
+        </section>
+
+        <section id="output-section" class="output-section glass-panel hidden">
+            <div class="output-block">
+                <h2>📈 Key Financial Terms Detected</h2>
+                <div id="keywords-container" class="tags-container"></div>
+            </div>
+
+            <div class="output-block highlight-block">
+                <h2>📝 Generated Summary</h2>
+                <div id="summary-content" class="content-box"></div>
+            </div>
+
+            <div class="output-block">
+                <h2>📄 Original Text (Highlighted)</h2>
+                <div id="original-content" class="content-box"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Include custom logic -->
+    <script src="script.js"></script>
+</body>
+</html>
